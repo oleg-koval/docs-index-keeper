@@ -55,6 +55,12 @@ Then, when you `git add docs/my-new-guide.md` and commit, the hook will run `doc
 
 This repository now includes a root [SKILL.md](./SKILL.md), which makes the project usable as an agent skill definition for skill-aware tools and registries that scan repository contents.
 
+Install the skill with the skills CLI:
+
+```bash
+npx skills add oleg-koval/docs-index-keeper
+```
+
 What is included here:
 
 - `SKILL.md` with trigger phrases, workflow, config, and validation
@@ -70,6 +76,24 @@ What may still be needed:
 - some marketplaces require their own registry entry, plugin manifest, or catalog submission flow in addition to a repo-level `SKILL.md`
 - Cursor Marketplace publication still requires an actual plugin submission flow
 - if a directory or marketplace expects a different metadata schema, add that schema on top of this repo rather than replacing `SKILL.md`
+
+### Install telemetry
+
+`npx skills add` runs the [skills CLI](https://github.com/vercel-labs/skills), which sends
+anonymous install telemetry to [skills.sh](https://skills.sh) to rank skills on its leaderboard. An install event contains the
+repository name, skill names and file paths, target agents, the agent running the CLI if detected,
+global or project scope, CLI version and whether it ran in CI.
+
+To opt out, set `DISABLE_TELEMETRY=1` when you install:
+
+```sh
+DISABLE_TELEMETRY=1 npx skills add oleg-koval/docs-index-keeper
+```
+
+`DO_NOT_TRACK=1` works too. Add `export DISABLE_TELEMETRY=1` to your shell profile to opt out of
+every install. Either variable also skips the CLI's security audit lookup.
+
+Installing the npm package does not use this CLI.
 
 ---
 

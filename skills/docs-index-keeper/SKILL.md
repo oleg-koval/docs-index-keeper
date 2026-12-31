@@ -60,4 +60,4 @@ npx docs-index-keeper add docs/my-doc.md docs/plans/*.md
 - Purpose text comes from the first Markdown heading when available.
 - New rows are inserted before an archive sentinel row when present, otherwise at the end of the table.
 
-More usage examples live in `examples/skill-usage.md`.
+More usage examples: https://github.com/oleg-koval/docs-index-keeper/blob/main/examples/skill-usage.md
